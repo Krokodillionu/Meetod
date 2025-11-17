@@ -5,21 +5,32 @@
         List<string> ostunimekiri = new List<string>();
         Console.WriteLine("Sisesta oma tänane poeskäigunimekiri");
         string kasutajasisestus = "";
-        while (kasutajasisestus == "")
+        // meetodi väljakutse
+        GetUserInput(kasutajasisestus, ostunimekiri);
+        Console.WriteLine("See on sinu nimekiri: \n");
+         foreach (var söök in ostunimekiri)
         {
-            Console.WriteLine("Palun järgmine ost ostunimekirja, kirjuta \"nüüd on kõik\" et lõpetada:");
+            Console.WriteLine($"-*- {söök}");
+        }
+        GetUserInput(kasutajasisestus, ostunimekiri);
+    }
+
+    static List<string> GetUserInput(string kasutajasisestus, List<string> ostunimekiri)
+    {
+    while (kasutajasisestus == "")
+        {
+            Console.WriteLine("Palun järgmine ost ostunimekirja, kirjuta \"rohkem pole\" et lõpetada:");
            kasutajasisestus = Console.ReadLine();
-            if (kasutajasisestus == "nüüd on kõik")
+            if (kasutajasisestus == "rohkem pole")
             {
                 break;
             }
             ostunimekiri.Add(kasutajasisestus);
             kasutajasisestus = "";
         }
-        Console.WriteLine("See on sinu nimekiri");
-         foreach (var söök in ostunimekiri)
-        {
-            Console.WriteLine($"-*- {söök}");
-        }
+        return ostunimekiri;
+
     }
+    
+
 }
